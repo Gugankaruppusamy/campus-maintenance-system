@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Console — Campus Maintenance Desk</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="tag">WORK ORDER SYSTEM</span>
+      <h1>Campus Maintenance Desk</h1>
+    </div>
+    <nav>
+      <a href="#" data-tab="overview" class="nav-tab active">📊 Overview</a>
+      <a href="#" data-tab="complaints" class="nav-tab">📋 All Complaints</a>
+      <a href="#" data-tab="users" class="nav-tab">👥 Manage Users</a>
+      <a href="#" data-tab="announcements" class="nav-tab">📣 Announcements</a>
+    </nav>
+    <div class="user-box">
+      <div class="who" id="userName">—</div>
+      <div style="color:#9FB0C0;" id="userMeta"></div>
+      <span class="role-pill">ADMIN</span>
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview">
+      <div class="main-header">
+        <div><div class="eyebrow">Admin Console</div><h2>Overview</h2></div>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="dash-grid">
+        <div class="card card-pad">
+          <div class="side-panel-title">Complaints by Category</div>
+          <div id="categoryBars"></div>
+        </div>
+        <div class="card card-pad">
+          <div class="side-panel-title">Complaints by Status</div>
+          <div id="statusBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section id="tab-complaints" class="hidden">
+      <div class="main-header">
+        <div><div class="eyebrow">Admin Console</div><h2>All Complaints</h2></div>
+        <a class="btn btn-outline" id="exportBtn" href="#">⬇ Export CSV</a>
+      </div>
+      <div class="filters-bar">
+        <select id="fStatus">
+          <option value="">All statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="ACCEPTED">Accepted</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="RESOLVED">Resolved</option>
+          <option value="CANNOT_RESOLVE">Cannot Resolve</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+        <select id="fCategory">
+          <option value="">All categories</option>
+          <option>Electrical</option>
+          <option>Plumbing</option>
+          <option>Furniture</option>
+          <option>Civil / Structural</option>
+          <option>Cleanliness</option>
+          <option>Other</option>
+        </select>
+        <select id="fPriority">
+          <option value="">All priorities</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LOW">Low</option>
+        </select>
+        <input type="text" id="fSearch" placeholder="Search description, building, student…">
+        <button class="btn btn-dark btn-sm" id="applyFilters">Filter</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>ID</th><th>Student</th><th>Category</th><th>Location</th><th>Priority</th><th>Status</th><th>Assigned</th><th></th></tr></thead>
+          <tbody id="complaintsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section id="tab-users" class="hidden">
+      <div class="main-header">
+        <div><div class="eyebrow">Admin Console</div><h2>Manage Users</h2></div>
+        <button class="btn btn-primary" id="addStaffBtn">+ Add Staff / Admin</button>
+      </div>
+      <div class="tabs" id="userRoleTabs">
+        <button data-r="STAFF" class="active">Maintenance Staff</button>
+        <button data-r="STUDENT">Students</button>
+        <button data-r="ADMIN">Admins</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Detail</th><th>Status</th><th></th></tr></thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="tab-announcements" class="hidden">
+      <div class="main-header">
+        <div><div class="eyebrow">Admin Console</div><h2>Announcements</h2></div>
+      </div>
+      <div class="dash-grid">
+        <div>
+          <div class="side-panel-title">Recent Announcements</div>
+          <div id="announcementList"></div>
+        </div>
+        <div class="card card-pad">
+          <div class="side-panel-title">Post New Announcement</div>
+          <form id="announcementForm">
+            <div class="field"><label for="aTitle">Title</label><input type="text" id="aTitle" required placeholder="e.g. Water shutoff in Block A"></div>
+            <div class="field"><label for="aMessage">Message</label><textarea id="aMessage" required placeholder="Details for students and staff…"></textarea></div>
+            <div id="announcementError"></div>
+            <button type="submit" class="btn btn-primary btn-block">Post Announcement</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Complaint Detail / Assign Modal -->
+<div class="modal-overlay hidden" id="detailModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head"><h3 id="detailTitle">Work Order</h3><button class="modal-close" data-close="detailModal">&times;</button></div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Add Staff Modal -->
+<div class="modal-overlay hidden" id="addStaffModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Add Staff / Admin Account</h3><button class="modal-close" data-close="addStaffModal">&times;</button></div>
+    <div class="modal-body">
+      <form id="addStaffForm">
+        <div class="field"><label for="sName">Name</label><input type="text" id="sName" required></div>
+        <div class="field"><label for="sEmail">Email</label><input type="email" id="sEmail" required></div>
+        <div class="field-row">
+          <div class="field"><label for="sRole">Role</label>
+            <select id="sRole"><option value="STAFF">Maintenance Staff</option><option value="ADMIN">Admin</option></select>
+          </div>
+          <div class="field"><label for="sDept">Department</label><input type="text" id="sDept" placeholder="Maintenance"></div>
+        </div>
+        <div class="field"><label for="sPhone">Phone number (required for staff — used to text them when a complaint is assigned)</label><input type="tel" id="sPhone" placeholder="98765 00002"></div>
+        <div class="field"><label for="sPassword">Temporary password</label><input type="password" id="sPassword" required placeholder="At least 6 characters"></div>
+        <div id="addStaffError"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" data-close="addStaffModal">Cancel</button>
+      <button class="btn btn-primary" id="saveStaffBtn">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

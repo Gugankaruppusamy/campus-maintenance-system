@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Campus Maintenance Desk</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-side">
+    <span class="tag">STUDENT SIGN-UP</span>
+    <h1>Get set up in under a minute.</h1>
+    <p>Register with your Gmail address and hostel/room details so maintenance staff can find and fix the problem fast — and so you get a real email the moment it's resolved.</p>
+    <div class="stat-row">
+      <div><b>1 min</b><span>To register</span></div>
+      <div><b>Free</b><span>For students</span></div>
+      <div><b>Secure</b><span>Login</span></div>
+    </div>
+  </div>
+
+  <div class="auth-form-col">
+    <div class="auth-box" style="max-width:420px;">
+      <h2>Create your account</h2>
+      <div class="sub">Only students self-register here. Staff and admin accounts are created by the admin office.</div>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" required placeholder="Asha Verma">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Gmail address (used to email you when your complaint is resolved)</label>
+            <input type="email" id="email" required pattern="^[^\s@]+@gmail\.com$" title="Please enter a Gmail address (e.g. you@gmail.com)" placeholder="you@gmail.com">
+          </div>
+          <div class="field">
+            <label for="rollNo">Roll number</label>
+            <input type="text" id="rollNo" placeholder="CS21B045">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="department">Department</label>
+            <input type="text" id="department" placeholder="Computer Science">
+          </div>
+          <div class="field">
+            <label for="roomNo">Hostel / Room no.</label>
+            <input type="text" id="roomNo" placeholder="Hostel B, Room 214">
+          </div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number (required — used to text you when your complaint is resolved)</label>
+          <input type="tel" id="phone" required placeholder="98765 00001">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="At least 6 characters">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Create account</button>
+        <div id="errorBox"></div>
+      </form>
+
+      <p style="margin-top:18px; font-size:14px;">Already have an account? <a href="/index.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/register.js"></script>
+</body>
+</html>

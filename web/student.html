@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Complaints — Campus Maintenance Desk</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="tag">WORK ORDER SYSTEM</span>
+      <h1>Campus Maintenance Desk</h1>
+    </div>
+    <nav>
+      <a href="#" class="active">📋 My Complaints</a>
+      <a href="#" id="profileLink">👤 My Profile</a>
+    </nav>
+    <div class="user-box">
+      <div class="who" id="userName">—</div>
+      <div id="userMeta" style="color:#9FB0C0;"></div>
+      <span class="role-pill">STUDENT</span>
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="eyebrow">Student Desk</div>
+        <h2>My Complaints</h2>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="notif-wrap">
+          <button class="notif-bell" id="notifBell" title="Notifications">
+            🔔
+            <span class="notif-badge hidden" id="notifBadge">0</span>
+          </button>
+          <div class="notif-panel hidden" id="notifPanel">
+            <div class="notif-panel-head">
+              <b>Notifications</b>
+              <button id="markAllReadBtn">Mark all read</button>
+            </div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="newComplaintBtn">+ New Complaint</button>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div>
+        <div class="filter-tabs" id="filterTabs">
+          <button data-f="ALL" class="active">All</button>
+          <button data-f="PENDING">Pending</button>
+          <button data-f="ACCEPTED">Accepted</button>
+          <button data-f="IN_PROGRESS">In Progress</button>
+          <button data-f="RESOLVED">Resolved</button>
+          <button data-f="CANCELLED">Cancelled</button>
+        </div>
+        <div id="complaintList"></div>
+      </div>
+
+      <div>
+        <div class="side-panel-title">Campus Announcements</div>
+        <div id="announcementList" class="card card-pad"><p style="color:var(--ink-soft); font-size:13px; margin:0;">Loading…</p></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- New Complaint Modal -->
+<div class="modal-overlay hidden" id="newComplaintModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Report Damaged Property</h3>
+      <button class="modal-close" data-close="newComplaintModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="newComplaintForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select…</option>
+              <option>Electrical</option>
+              <option>Plumbing</option>
+              <option>Furniture</option>
+              <option>Civil / Structural</option>
+              <option>Cleanliness</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="locationBuilding">Building</label>
+            <input type="text" id="locationBuilding" required placeholder="Hostel B">
+          </div>
+          <div class="field">
+            <label for="locationFloor">Floor</label>
+            <input type="text" id="locationFloor" placeholder="2nd Floor">
+          </div>
+          <div class="field">
+            <label for="locationRoom">Room no.</label>
+            <input type="text" id="locationRoom" placeholder="214">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Describe the damage</label>
+          <textarea id="description" required placeholder="What's broken, and how badly?"></textarea>
+        </div>
+        <div class="field">
+          <label for="photo">Photo (optional)</label>
+          <input type="file" id="photo" accept="image/*">
+          <div class="hint">A photo helps maintenance staff bring the right parts and tools.</div>
+        </div>
+        <div id="newComplaintError"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" data-close="newComplaintModal">Cancel</button>
+      <button class="btn btn-primary" id="submitComplaintBtn">Submit Complaint</button>
+    </div>
+  </div>
+</div>
+
+<!-- Complaint Detail Modal -->
+<div class="modal-overlay hidden" id="detailModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head">
+      <h3 id="detailTitle">Complaint</h3>
+      <button class="modal-close" data-close="detailModal">&times;</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay hidden" id="profileModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>My Profile</h3>
+      <button class="modal-close" data-close="profileModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="profileForm">
+        <div class="field"><label for="pName">Name</label><input type="text" id="pName" required></div>
+        <div class="field-row">
+          <div class="field"><label for="pDept">Department</label><input type="text" id="pDept"></div>
+          <div class="field"><label for="pRoom">Room</label><input type="text" id="pRoom"></div>
+        </div>
+        <div class="field"><label for="pPhone">Phone</label><input type="tel" id="pPhone"></div>
+        <div id="profileError"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" data-close="profileModal">Cancel</button>
+      <button class="btn btn-primary" id="saveProfileBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/student.js"></script>
+</body>
+</html>

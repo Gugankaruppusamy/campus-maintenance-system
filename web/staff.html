@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assigned Work Orders — Campus Maintenance Desk</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="tag">WORK ORDER SYSTEM</span>
+      <h1>Campus Maintenance Desk</h1>
+    </div>
+    <nav>
+      <a href="#" class="active">🛠 Assigned to Me</a>
+      <a href="#" id="profileLink">👤 My Profile</a>
+    </nav>
+    <div class="user-box">
+      <div class="who" id="userName">—</div>
+      <div id="userMeta" style="color:#9FB0C0;"></div>
+      <span class="role-pill">MAINTENANCE STAFF</span>
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="eyebrow">Maintenance Desk</div>
+        <h2>Assigned Work Orders</h2>
+      </div>
+    </div>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button data-f="ALL" class="active">All</button>
+      <button data-f="ACCEPTED">Accepted</button>
+      <button data-f="IN_PROGRESS">In Progress</button>
+      <button data-f="RESOLVED">Resolved</button>
+      <button data-f="CANNOT_RESOLVE">Cannot Resolve</button>
+    </div>
+    <div id="complaintList"></div>
+  </main>
+</div>
+
+<!-- Detail / Update Modal -->
+<div class="modal-overlay hidden" id="detailModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head">
+      <h3 id="detailTitle">Work Order</h3>
+      <button class="modal-close" data-close="detailModal">&times;</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay hidden" id="profileModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>My Profile</h3>
+      <button class="modal-close" data-close="profileModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="profileForm">
+        <div class="field"><label for="pName">Name</label><input type="text" id="pName" required></div>
+        <div class="field"><label for="pDept">Department</label><input type="text" id="pDept"></div>
+        <div class="field"><label for="pPhone">Phone</label><input type="tel" id="pPhone"></div>
+        <div id="profileError"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" data-close="profileModal">Cancel</button>
+      <button class="btn btn-primary" id="saveProfileBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/staff.js"></script>
+</body>
+</html>

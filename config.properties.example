@@ -1,0 +1,47 @@
+# ============================================================
+# Local configuration — copy this file to "config.properties"
+# (remove the ".example") and fill in your real values below.
+#
+# config.properties is in .gitignore and is NEVER meant to be
+# shared, committed, zipped up for someone else, or pasted into
+# a chat — it's for your machine only. That's the whole point:
+# your real Gmail app password / Twilio token live in ONE local
+# file instead of being typed into VM args or launch.json.
+#
+# After saving config.properties, just click the normal
+# "Run Campus Maintenance System" — no special launch config or
+# VM arguments needed anymore. This file is picked up automatically.
+# ============================================================
+
+# ---- Email (Gmail example — see README "Email notifications" for other providers) ----
+smtp.host=smtp.gmail.com
+smtp.port=587
+smtp.username=youractualgmail@gmail.com
+smtp.password=your16charapppassword
+smtp.from=youractualgmail@gmail.com
+smtp.fromName=Campus Maintenance Desk
+
+# ---- SMS: pick ONE provider below ----
+
+# Option A: Fast2SMS (recommended for Indian phone numbers — no DLT
+# registration needed on its "q" Quick SMS route, unlike Twilio which
+# either requires a verified number on trial accounts or gets silently
+# blocked by Indian carriers without DLT registration).
+# Get an API key free at https://www.fast2sms.com (Dev API -> API Key).
+# sms.provider=fast2sms
+# sms.fast2sms.apiKey=yourfast2smsapikey
+
+# Option B: Twilio (works globally, but see the note above for India-specific limits)
+# sms.provider=twilio
+# sms.accountSid=ACyourtwilioaccountsid
+# sms.authToken=yourtwilioauthtoken
+# sms.fromNumber=+15005550006
+# sms.defaultCountryCode=+91
+
+# ---- Database (only needed if you're not using the defaults from schema.sql) ----
+# db.url=jdbc:mysql://localhost:3306/campus_maintenance?allowPublicKeyRetrieval=true&useSSL=false
+# db.user=campus_app
+# db.password=campus_pass123
+
+# ---- Server port (only needed if 8080 is already in use) ----
+# server.port=8080

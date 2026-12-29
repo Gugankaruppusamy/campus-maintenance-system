@@ -1,0 +1,6 @@
+build/
+uploads/*
+!uploads/.gitkeep
+server.log
+*.class
+config.properties

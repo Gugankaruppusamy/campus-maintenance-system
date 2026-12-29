@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Campus Maintenance Desk</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-side">
+    <span class="tag">WORK ORDER SYSTEM</span>
+    <h1>Report it. Track it. Get it fixed.</h1>
+    <p>The campus desk for damaged property reports — from a cracked window to a flickering hostel light. Students log it, maintenance actions it, admins keep the whole campus visible.</p>
+    <div class="stat-row">
+      <div><b>3</b><span>User roles</span></div>
+      <div><b>24/7</b><span>Reporting</span></div>
+      <div><b>Live</b><span>Status tracking</span></div>
+    </div>
+  </div>
+
+  <div class="auth-form-col">
+    <div class="auth-box">
+      <h2>Sign in</h2>
+      <div class="sub">Enter your campus account to continue.</div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required autocomplete="username" placeholder="you@campus.edu">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+        <div id="errorBox"></div>
+      </form>
+
+      <p style="margin-top:18px; font-size:14px;">New student? <a href="/register.html">Create an account</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

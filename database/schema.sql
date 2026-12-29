@@ -1,0 +1,119 @@
+-- ============================================================
+--  Campus Damaged Properties Complaint & Maintenance System
+--  MySQL schema + demo seed data
+--
+--  Run this once:  mysql -u root -p < schema.sql
+-- ============================================================
+
+CREATE DATABASE IF NOT EXISTS campus_maintenance
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE campus_maintenance;
+
+-- Dedicated app user for the application (kept separate from root).
+CREATE USER IF NOT EXISTS 'campus_app'@'localhost' IDENTIFIED BY 'campus_pass123';
+GRANT ALL PRIVILEGES ON campus_maintenance.* TO 'campus_app'@'localhost';
+FLUSH PRIVILEGES;
+
+-- ------------------------------------------------------------
+-- USERS (students, maintenance staff, admins all in one table)
+-- ------------------------------------------------------------
+CREATE TABLE users (
+    user_id       INT AUTO_INCREMENT PRIMARY KEY,
+    name          VARCHAR(100) NOT NULL,
+    email         VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    password_salt VARCHAR(64)  NOT NULL,
+    role          ENUM('STUDENT','STAFF','ADMIN') NOT NULL,
+    roll_no       VARCHAR(50)  NULL,
+    department    VARCHAR(100) NULL,
+    room_no       VARCHAR(50)  NULL,
+    phone         VARCHAR(20)  NULL,
+    status        ENUM('ACTIVE','BLOCKED') NOT NULL DEFAULT 'ACTIVE',
+    created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- COMPLAINTS
+-- ------------------------------------------------------------
+CREATE TABLE complaints (
+    complaint_id      INT AUTO_INCREMENT PRIMARY KEY,
+    student_id        INT NOT NULL,
+    category          VARCHAR(50) NOT NULL,
+    location_building VARCHAR(100) NOT NULL,
+    location_floor    VARCHAR(50)  NULL,
+    location_room     VARCHAR(50)  NULL,
+    description       TEXT NOT NULL,
+    priority          ENUM('LOW','MEDIUM','HIGH') NOT NULL DEFAULT 'MEDIUM',
+    photo_before      VARCHAR(255) NULL,
+    photo_after       VARCHAR(255) NULL,
+    status            ENUM('PENDING','ACCEPTED','IN_PROGRESS','RESOLVED','CANNOT_RESOLVE','CANCELLED')
+                        NOT NULL DEFAULT 'PENDING',
+    assigned_staff_id INT NULL,
+    staff_remarks     TEXT NULL,
+    created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(user_id),
+    FOREIGN KEY (assigned_staff_id) REFERENCES users(user_id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- COMPLAINT STATUS HISTORY / AUDIT LOG
+-- ------------------------------------------------------------
+CREATE TABLE complaint_logs (
+    log_id       INT AUTO_INCREMENT PRIMARY KEY,
+    complaint_id INT NOT NULL,
+    updated_by   INT NULL,
+    old_status   VARCHAR(30) NULL,
+    new_status   VARCHAR(30) NOT NULL,
+    remarks      TEXT NULL,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (complaint_id) REFERENCES complaints(complaint_id),
+    FOREIGN KEY (updated_by) REFERENCES users(user_id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- STUDENT FEEDBACK ON RESOLVED COMPLAINTS
+-- ------------------------------------------------------------
+CREATE TABLE feedback (
+    feedback_id  INT AUTO_INCREMENT PRIMARY KEY,
+    complaint_id INT NOT NULL UNIQUE,
+    rating       TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comments     TEXT NULL,
+    submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (complaint_id) REFERENCES complaints(complaint_id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- ADMIN ANNOUNCEMENTS
+-- ------------------------------------------------------------
+CREATE TABLE announcements (
+    announcement_id INT AUTO_INCREMENT PRIMARY KEY,
+    title            VARCHAR(150) NOT NULL,
+    message          TEXT NOT NULL,
+    created_by       INT NULL,
+    created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (created_by) REFERENCES users(user_id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- NOTIFICATIONS
+-- ------------------------------------------------------------
+CREATE TABLE notifications (
+    notification_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id      INT NOT NULL,
+    complaint_id INT NULL,
+    message      VARCHAR(255) NOT NULL,
+    is_read      TINYINT(1) NOT NULL DEFAULT 0,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (complaint_id) REFERENCES complaints(complaint_id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- DEMO SEED DATA
+-- Passwords below are all: Passw0rd!
+-- (hash/salt generated by the app's own PasswordUtil at build time —
+--  see README "Demo accounts" section for the actual values used)
+-- ------------------------------------------------------------
+-- Seed rows are inserted by the app on first run (see SeedData.java) so the
+-- password hashes always match the app's hashing algorithm exactly.

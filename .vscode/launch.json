@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Main",
+      "request": "launch",
+      "mainClass": "com.campus.Main",
+      "projectName": "campus-maintenance-system_a9e766b4"
+    },
+    {
+      "type": "java",
+      "name": "Run Campus Maintenance System",
+      "request": "launch",
+      "mainClass": "com.campus.Main",
+      "projectName": "campus-maintenance-system"
+    },
+    {
+      "type": "java",
+      "name": "Run with Email Notifications (edit me)",
+      "request": "launch",
+      "mainClass": "com.campus.Main",
+      "projectName": "campus-maintenance-system",
+      "vmArgs": "-Dsmtp.host=smtp.gmail.com -Dsmtp.port=587 -Dsmtp.username=you@gmail.com -Dsmtp.password=your16charapppassword -Dsmtp.from=you@gmail.com -Dsmtp.fromName=\"Campus Maintenance Desk\""
+    },
+    {
+      "type": "java",
+      "name": "Run with Email + SMS Notifications (edit me)",
+      "request": "launch",
+      "mainClass": "com.campus.Main",
+      "projectName": "campus-maintenance-system",
+      "vmArgs": "-Dsmtp.host=smtp.gmail.com -Dsmtp.port=587 -Dsmtp.username=you@gmail.com -Dsmtp.password=your16charapppassword -Dsmtp.from=you@gmail.com -Dsmtp.fromName=\"Campus Maintenance Desk\" -Dsms.accountSid=ACyourtwilioaccountsid -Dsms.authToken=yourtwilioauthtoken -Dsms.fromNumber=+15005550006 -Dsms.defaultCountryCode=+91"
+    }
+  ]
+}
